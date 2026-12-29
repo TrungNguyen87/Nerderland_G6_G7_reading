@@ -63,6 +63,7 @@ function init() {
   setHue(defaultHue(), 'default');
   updateHUD();
   startTicker();
+  Magic.home();
 }
 
 /* toont ofwel "wie speelt er?" (bestaande profielen) ofwel het formulier
@@ -83,7 +84,8 @@ function renderProfileChips(profiles) {
   (profiles || Store.profiles).forEach(function (p) {
     const b = document.createElement('button');
     b.className = 'profile-chip';
-    b.innerHTML = '<span class="pc-avatar">' + p.avatar + '</span><span class="pc-name"></span>';
+    b.innerHTML = '<span class="pc-avatar"></span><span class="pc-name"></span>';
+    drawAvatar(b.querySelector('.pc-avatar'), p.avatar);
     b.querySelector('.pc-name').textContent = p.name || (window.LANG === 'nl' ? 'Speler' : 'Player');
     b.addEventListener('click', function () { chooseProfile(p.id); });
     box.appendChild(b);
@@ -116,21 +118,41 @@ function resetNewPlayerForm() {
   buildAvatars();
 }
 
-function buildAvatars() {
+/* Emoji blijven de vaste sleutels in profielen, ook bij een andere taal. */
+const faces = ['🦊','🐻','🐰','🐼','🐯','🦖','🦉','🦄','🦸','🦹','🧙','🥷','🐸','🐙','🤖','👽'];
+function drawAvatar(el, avatar) {
+  const pos = faces.indexOf(avatar);
+  el.textContent = '';
+  if (pos === -1) { el.textContent = avatar; return; }
+  const face = document.createElement('i');
+  face.className = 'face';
+  face.style.setProperty('--x', [0,33.33,66.66,100][pos % 4] + '%');
+  face.style.setProperty('--y', [3,37,70,102][Math.floor(pos / 4)] + '%');
+  el.appendChild(face);
+}
+
+function buildAvatars(offset = 0) {
   const box = $('avatar-picker');
   box.innerHTML = '';
-  AVATARS.forEach(function (a) {
+  AVATARS.slice(offset, offset + 5).forEach(function (a) {
     const b = document.createElement('button');
     b.className = 'avatar-opt';
-    b.textContent = a;
+    b.setAttribute('aria-label', a);
+    drawAvatar(b, a);
     b.dataset.avatar = a;
     b.addEventListener('click', function () { selectDraftAvatar(a); Sound.click(); });
     box.appendChild(b);
   });
+  $('prev-heroes').onclick = () => buildAvatars((offset + AVATARS.length - 5) % AVATARS.length);
+  $('next-heroes').onclick = () => buildAvatars((offset + 5) % AVATARS.length);
   markSelectedAvatar();
 }
 function markSelectedAvatar() {
-  $$('.avatar-opt').forEach(function (b) { b.classList.toggle('sel', b.dataset.avatar === S.draftAvatar); });
+  $$('.avatar-opt').forEach(function (b) {
+    const selected = b.dataset.avatar === S.draftAvatar;
+    b.classList.toggle('sel', selected);
+    b.setAttribute('aria-pressed', selected);
+  });
 }
 function selectDraftAvatar(a) {
   S.draftAvatar = a;
@@ -141,7 +163,7 @@ function selectDraftAvatar(a) {
 /* op het startscherm (nog niemand gekozen) en in het ouderdeel telt de
    tijd niet mee voor de leesmissie van het kind */
 /* de speelhal telt ook niet mee: dat is spelen, geen lezen */
-const NO_CLOCK_SCREENS = ['home', 'parent', 'arcade', 'arcade-result'];
+const NO_CLOCK_SCREENS = ['home', 'mini', 'parent', 'arcade', 'arcade-result'];
 
 function startTicker() {
   setInterval(function () {
@@ -210,7 +232,9 @@ function show(name) {
   $$('.screen').forEach(function (s) { s.classList.remove('active'); });
   const el = $('screen-' + name);
   if (el) el.classList.add('active');
-  $('topbar').classList.toggle('hidden', name === 'home');
+  $('topbar').classList.toggle('hidden', name === 'home' || name === 'mini');
+  if (name === 'home') Magic.home();
+  else Magic.clear();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -226,7 +250,22 @@ function defaultHue() {
   return (p && typeof p.theme === 'number') ? p.theme : 255;
 }
 
+function updateSound() {
+  const on = Sound.isOn();
+  const label = LANG === 'nl' ? 'Geluid' : 'Sound';
+  $('btn-sound').textContent = on ? '🔊' : '🔇';
+  $('welcome-sound').setAttribute('aria-pressed', on);
+  $('welcome-sound').setAttribute('aria-label', label);
+  $('btn-sound').title = label;
+}
+
 function bindGlobal() {
+  $('hub-profiles').onclick = () => { renderHomeGate(); show('home'); };
+  $('info-open').onclick = () => { Speech.stop(); $('welcome-info').showModal(); };
+  $('btn-mini').onclick = $('hub-mini').onclick = Mini.open;
+  $('welcome-sound').onclick = () => $('btn-sound').click();
+  $('welcome-lang').onclick = toggleLang;
+  $('fox').onclick = Magic.spell;
   $('btn-start').addEventListener('click', startGame);
   $('input-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') startGame(); });
   $('btn-new-player').addEventListener('click', function () {
@@ -243,10 +282,11 @@ function bindGlobal() {
   });
   $('btn-home').addEventListener('click', function () { Sound.click(); setHue(defaultHue(), 'default'); renderWorlds(); show('worlds'); });
   $('btn-lang').addEventListener('click', toggleLang);
-  $('btn-sound').textContent = Sound.isOn() ? '🔊' : '🔇';
+  updateSound();
   $('btn-sound').addEventListener('click', function () {
     Sound.setOn(!Sound.isOn());
-    $('btn-sound').textContent = Sound.isOn() ? '🔊' : '🔇';
+    if (!Sound.isOn()) Speech.stop();
+    updateSound();
     Sound.click();
   });
   $('btn-parent').addEventListener('click', openParent);
@@ -354,6 +394,9 @@ function toggleLang() {
   window.LANG = window.LANG === 'nl' ? 'en' : 'nl';
   Sound.click();
   applyLang();
+  Speech.stop();
+  if (S.screen === 'mini') return Mini.render();
+  if (S.screen === 'home') return;
   Store.log('lang_switch', { session: S.sessionId, lang: window.LANG, screen: S.screen });
   /* huidige scherm opnieuw tekenen in de nieuwe taal */
   if (S.screen === 'worlds') renderWorlds();
@@ -376,7 +419,9 @@ function toggleLang() {
 function applyLang() {
   const nl = window.LANG === 'nl';
   document.documentElement.lang = nl ? 'nl' : 'en';
-  $('lang-label').textContent = nl ? 'NL' : 'EN';
+  $('welcome-lang-code').textContent = $('lang-label').textContent = nl ? 'NL' : 'EN';
+  $('input-name').placeholder = nl ? 'Vul je naam in' : 'Enter your name';
+  updateSound();
   $$('#btn-lang .flag')[0].textContent = nl ? '🇳🇱' : '🇬🇧';
   $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
   $('btn-chest').title = t('chestBtn');
@@ -390,7 +435,7 @@ function playerLevel() { return 1 + Math.floor((Store.player.xp || 0) / XP_PER_L
 
 function updateHUD() {
   const p = Store.player;
-  $('hud-avatar').textContent = p.avatar;
+  drawAvatar($('hud-avatar'), p.avatar);
   $('hud-name').textContent = p.name || '...';
   const lvl = playerLevel();
   const into = p.xp % XP_PER_LEVEL;
@@ -560,6 +605,7 @@ function setMode(mode) {
   $('world-grid').classList.toggle('hidden', mode !== 'read');
   $('spell-grid').classList.toggle('hidden', mode !== 'spell');
   $('play-grid').classList.toggle('hidden', mode !== 'play');
+  $('featured-book').classList.toggle('hidden', mode !== 'read');
   $('series-shelf').classList.toggle('hidden', mode !== 'read' || !(window.SERIES || []).length);
   $('worlds-title').textContent = mode === 'read' ? t('chooseWorld') : mode === 'spell' ? t('chooseSpell') : t('choosePlay');
   $('worlds-sub').textContent = mode === 'read' ? t('chooseWorldSub') : mode === 'spell' ? t('chooseSpellSub') : t('choosePlaySub');
@@ -600,6 +646,11 @@ function renderWorlds() {
     grid.appendChild(card);
   });
 
+  const featured = Ladder.seriesById('nachten');
+  const next = Books.upNext(featured);
+  $('featured-book').querySelector('b').textContent = L(featured.title);
+  $('featured-next').textContent = next ? t('bookChapter').replace('{n}', next.chapter) + ' · ' + L(next.title) : t('bookMoreShort');
+  $('featured-book').onclick = () => Books.openBook(featured.id);
   Books.renderShelf();
   renderBadgeShelf();
   renderStickerShelf();
@@ -2151,7 +2202,8 @@ function renderParentProfileSwitch() {
   profiles.forEach(function (p) {
     const b = document.createElement('button');
     b.className = 'profile-chip' + (p.id === Store.activeProfileId ? ' sel' : '');
-    b.innerHTML = '<span class="pc-avatar">' + p.avatar + '</span><span class="pc-name"></span>';
+    b.innerHTML = '<span class="pc-avatar"></span><span class="pc-name"></span>';
+    drawAvatar(b.querySelector('.pc-avatar'), p.avatar);
     b.querySelector('.pc-name').textContent = p.name || (window.LANG === 'nl' ? 'Speler' : 'Player');
     b.addEventListener('click', function () {
       if (p.id === Store.activeProfileId) return;

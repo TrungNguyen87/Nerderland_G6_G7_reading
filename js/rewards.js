@@ -486,7 +486,7 @@ const Rewards = (function () {
     card.classList.remove('hidden');
     const p = Store.player;
 
-    $('today-avatar').textContent = p.avatar;
+    drawAvatar($('today-avatar'), p.avatar);
     $('today-hello').textContent = t('hello').replace('{name}', p.name || '');
     const streak = currentStreak();
     const playedToday = (p.dayStreak || {}).last === localDay();

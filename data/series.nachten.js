@@ -3,8 +3,8 @@
    een sultan die niet meer lacht, en een meisje dat elke avond een verhaal vertelt
    en precies op het spannendste moment stopt. Zo moet hij de volgende avond terugkomen.
    Hoofdstuk 1 = groep 6 (niveau 2), 2 = niveau 3, 3 = groep 7 (niveau 4),
-   4 = groep 8 (niveau 6). Een hoofdstuk 5 erbij? Zet een nieuw object achteraan
-   `chapters` (niveau 6, met een `recap`) en zet een `teaser` op hoofdstuk 4.
+   4–6 = groep 8 (niveau 6). Een hoofdstuk 7 erbij? Zet een nieuw object achteraan
+   `chapters` (niveau 6, met een `recap`) en zet een `teaser` op hoofdstuk 6.
    Elk hoofdstuk is één avond; het verhaal-in-het-verhaal mag steeds een nieuw
    verhaal van Zadi zijn (de papegaai, het tapijt, ...). Houd de zinnen kort. */
 addSeries({
@@ -13,9 +13,9 @@ addSeries({
   blurb: { nl: 'Sultan Karim heeft al jaren niet gelachen. Dan komt Zadi (10 jaar) met een verhaal dat net op het spannendste moment stopt. Wil de sultan weten hoe het afloopt? Dan moet hij morgen terugkomen!',
            en: 'Sultan Karim has not laughed for years. Then ten-year-old Zadi arrives with a story that stops at the most exciting moment. Does the sultan want to know how it ends? Then he has to come back tomorrow!' },
   ideas: [
-    { nl: 'Wie is de vreemdeling aan de poort, en welk verhaal vertelt hij?', en: 'Who is the stranger at the gate, and what story does he tell?' },
+    { nl: 'Wie heeft de plattegrond getekend en waar gaat de trap heen?', en: 'Who drew the map and where do the stairs lead?' },
     { nl: 'Bedenk een nieuw verhaal van Zadi. Stop op het spannendste moment!', en: 'Make up a new story by Zadi. Stop at the most exciting moment!' },
-    { nl: 'Schrijf het antwoord van Farid op de brief van de sultan.', en: 'Write Farid’s answer to the sultan’s letter.' }
+    { nl: 'Welke grap vertelt Farid als hij weer als paleisnar begint?', en: 'What joke does Farid tell when he returns as palace jester?' }
   ],
   chapters: [
 {
@@ -296,7 +296,6 @@ addSeries({
   title: { nl: 'De brief met het groene zegel', en: 'The letter with the green seal' },
   recap: { nl: 'Het verhaal van Zadi over het vliegende tapijt maakte sultan Karim voor het eerst aan het lachen. Alleen Bashir lachte niet. Hij verstopte een brief met een groen zegel achter zijn rug, en Zadi zag het.',
            en: 'Zadi’s story about the flying carpet made Sultan Karim laugh for the first time. Only Bashir did not laugh. He hid a letter with a green seal behind his back, and Zadi saw it.' },
-  more: true,
   teaser: { nl: 'Wie is de vreemdeling aan de poort, en welk verhaal heeft hij?', en: 'Who is the stranger at the gate, and what story does he have?' },
   text: {
     nl: [
@@ -407,6 +406,171 @@ addSeries({
         { nl: 'Zadi en de wezir gaan naar Samarra om Farid te zoeken.', en: 'Zadi and the vizier go to Samarra to look for Farid.' }
       ], answer: 0,
       explain: { nl: 'Dit zijn de belangrijkste gebeurtenissen: het verhaal, de ontdekking van de brieven en de opdracht aan Bashir. De andere keuzes kloppen niet met de tekst.', en: 'These are the main events: the story, the discovery of the letters and the task for Bashir. The other options do not match the text.' } }
+  ]
+},
+{
+  level: 6, emoji: '🏮', scene: 'night',
+  title: { nl: 'De lantaarn van Musa', en: 'Musa’s lantern' },
+  recap: { nl: 'Bashir hield twintig brieven van Farid achter. Morgen moet hij de vriend van sultan Karim gaan halen. Nu staat er een man aan de poort die zegt dat hij een mooier verhaal heeft dan Zadi.',
+    en: 'Bashir hid twenty letters from Farid. Tomorrow he must go and fetch Sultan Karim’s friend. Now a man at the gate claims to have a better story than Zadi.' },
+  teaser: { nl: 'Waarom brandt er licht in de bakkerij die al twee jaar leegstaat?', en: 'Why is there a light in the bakery that has stood empty for two years?' },
+  text: {
+    nl: [
+      'De man aan de poort droeg een lantaarn. Onder zijn arm bewoog een bolletje oranje wol. “Ik ben Musa, de nachtwaker. Mijn verhaal is mooier dan dat van Zadi”, zei hij. “Maar er ontbreekt nog iets.” Het bolletje gaapte. Het had vier pootjes en een gouden ster aan een blauwe halsband.',
+      '“Het einde zeker?” vroeg Zadi. “Nee”, zei Musa. “Het begin. Elke nacht vind ik deze kat op een andere plek. Elke ochtend brengt ze me terug naar precies dezelfde deur. Ik wil weten wie haar ooit door die deur naar buiten heeft gelaten.”',
+      'Musa zette de kat op de grond. Ze trippelde naar de sultan, klom op zijn schoot en duwde haar kop onder zijn hand. De sultan draaide het sterretje om. Er zat een deukje in één punt. “Noer”, fluisterde hij. Twee jaar geleden had hij dat sterretje zelf gemaakt voor de kat van Farid. Hij had met de hamer zijn duim geraakt. Farid had er een natte doek om gewikkeld. Om de duim natuurlijk.',
+      '“Dus Farid is hier!” riep Zadi. De sultan schudde zijn hoofd. “We weten waar zijn kat is. Dat is iets anders.” Zadi dacht aan wat haar vader over bewijs had gezegd. Ze bloosde. Toen kreeg ze een idee.',
+      '“Zullen we Noer het verhaal laten vertellen?” Ze zette de kat bij de poort en ging op haar hurken zitten. Noer keek achterom. Pas toen Musa een stap zette, liep ze verder. Bij elke hoek wachtte ze tot iedereen er weer was. Zelfs op de sultan, die op één slof liep. De andere had hij in de haast onder zijn troon laten liggen.',
+      'Noer bleef staan bij de oude bakkerij van Farids familie. Voordat hij paleisnar werd, had Farid hier geleerd om brood te bakken. Al twee jaar kwam er geen brood meer uit die oven. Toch viel er een streep licht onder de deur door. Musa doofde zijn lantaarn. De streep bleef.',
+      '“Nu hebben we het begin”, zei Zadi. Ze klopte aan. Van binnen klonk drie keer een zacht tikje. Precies zo tikte Farid vroeger met een lepel tegen zijn kom als het deeg klaar was. Toen hoorde ze een stem. “Wie daar? En waar is mijn kat?”'
+    ],
+    en: [
+      'The man at the gate carried a lantern. A ball of orange wool wriggled under his arm. “I’m Musa, the night watchman. My story is better than Zadi’s,” he said. “But something is missing.” The ball yawned. It had four paws and a gold star on a blue collar.',
+      '“The ending, I suppose?” asked Zadi. “No,” said Musa. “The beginning. Every night I find this cat in a different place. Every morning she leads me back to exactly the same door. I want to know who once let her out of that door.”',
+      'Musa put the cat down. She trotted up to the sultan, climbed onto his lap and nudged her head under his hand. The sultan turned the little star over. One point had a dent in it. “Noor,” he whispered. Two years ago he had made that star himself for Farid’s cat. He had hit his thumb with the hammer. Farid had wrapped a wet cloth around it. Around the thumb, of course.',
+      '“So Farid is here!” cried Zadi. The sultan shook his head. “We know where his cat is. That’s different.” Zadi remembered what her father had said about proof. She blushed. Then she had an idea.',
+      '“Shall we let Noor tell the story?” She put the cat by the gate and crouched down. Noor looked back. Only when Musa took a step did she move on. At every corner she waited for everyone to catch up. Even the sultan, who was wearing just one slipper. In his hurry he had left the other one under his throne.',
+      'Noor stopped outside the old bakery that belonged to Farid’s family. Before he became the palace jester, Farid had learnt to bake bread here. No bread had come out of that oven for two years. Yet a strip of light shone under the door. Musa put out his lantern. The strip remained.',
+      '“Now we have the beginning,” said Zadi. She knocked. Three soft taps came from inside. That was just how Farid used to tap his spoon against his bowl when the dough was ready. Then she heard a voice. “Who’s there? And where is my cat?”'
+    ]
+  },
+  words: [
+    { nl: 'nachtwaker', en: 'night watchman', defNl: 'iemand die ’s nachts de wacht houdt', defEn: 'someone who guards a place at night' },
+    { nl: 'deukje', en: 'dent', defNl: 'klein kuiltje door een klap', defEn: 'a small hollow caused by a blow' },
+    { nl: 'doven', en: 'to put out', defNl: 'een vlam uit laten gaan', defEn: 'to make a flame go out' }
+  ],
+  questions: [
+    { id: 'q1', type: 'mc', skill: 'letterlijk',
+      q: { nl: 'Welk deel van het verhaal mist Musa?', en: 'Which part of the story is Musa missing?' },
+      options: [
+        { nl: 'Het einde van de tocht van de kat', en: 'Where the cat’s journey ends' },
+        { nl: 'Het begin van de tocht van de kat', en: 'Where the cat’s journey began' },
+        { nl: 'De naam van de sultan', en: 'The sultan’s name' }
+      ], answer: 1,
+      explain: { nl: 'Hij kent de deur al, maar niet degene die de kat ooit naar buiten liet.', en: 'He knows the door but not who let the cat out.' } },
+    { id: 'q2', type: 'find', skill: 'gevolgtrekking',
+      q: { nl: 'Welke zin bewijst dat het licht bij de deur niet van Musa’s lantaarn kwam?', en: 'Which sentence proves the light by the door did not come from Musa’s lantern?' },
+      options: [
+        { nl: 'Het bolletje gaapte.', en: 'The ball yawned.' },
+        { nl: 'Musa doofde zijn lantaarn.', en: 'Musa put out his lantern.' },
+        { nl: 'De streep bleef.', en: 'The strip remained.' }
+      ], answer: 2,
+      explain: { nl: 'Pas als de streep blijft nadat de lantaarn uit is, weet je dat er een andere lichtbron is.', en: 'Only when the light stays after the lantern goes out do we know there is another source.' } },
+    { id: 'q3', type: 'tf', skill: 'gevolgtrekking',
+      q: { nl: 'Het sterretje is genoeg bewijs dat Farid in de stad is.', en: 'The star alone proves Farid is in town.' },
+      answer: false,
+      explain: { nl: 'De kat kan zonder Farid op pad zijn gegaan.', en: 'The cat could have gone out without Farid.' } },
+    { id: 'q4', type: 'gap', skill: 'woordenschat',
+      q: { nl: 'Een klap met een hamer kan een ___ maken in metaal.', en: 'A hammer blow can make a ___ in metal.' },
+      options: [{ nl: 'deukje', en: 'dent' }, { nl: 'lichtstraal', en: 'beam of light' }, { nl: 'halsband', en: 'collar' }],
+      answer: 0, explain: { nl: 'Een deukje is een klein kuiltje.', en: 'A dent is a small hollow.' } },
+    { id: 'q5', type: 'order', skill: 'volgorde',
+      q: { nl: 'Wat gebeurde eerst? Zet de gebeurtenissen op volgorde.', en: 'What happened first? Put the events in order.' },
+      items: [
+        { nl: 'Karim raakt zijn duim met een hamer.', en: 'Karim hits his thumb with a hammer.' },
+        { nl: 'Musa brengt de kat naar het paleis.', en: 'Musa brings the cat to the palace.' },
+        { nl: 'Karim bekijkt het sterretje op de halsband.', en: 'Karim studies the star on the collar.' },
+        { nl: 'Zadi klopt op de deur.', en: 'Zadi knocks on the door.' }
+      ], answer: [0,1,2,3],
+      explain: { nl: 'De klap met de hamer is een herinnering van twee jaar geleden.', en: 'The blow of the hammer is a memory from two years ago.' } },
+    { id: 'q6', type: 'multi', skill: 'letterlijk',
+      q: { nl: 'Welke twee dingen doet Noer zelf?', en: 'Which two things does Noor do herself?' },
+      options: [
+        { nl: 'Wachten op de groep', en: 'Wait for the group' },
+        { nl: 'De lantaarn doven', en: 'Put out the lantern' },
+        { nl: 'Op schoot klimmen', en: 'Climb onto a lap' },
+        { nl: 'Op een kom tikken', en: 'Tap a bowl' }
+      ], answer: [0,2],
+      explain: { nl: 'Ze klimt bij Karim op schoot en wacht op elke hoek.', en: 'She climbs onto Karim’s lap and waits at each corner.' } },
+    { id: 'q7', type: 'mc', skill: 'structuur',
+      q: { nl: 'Waarom eindigt de schrijver met de vraag van een onbekende stem?', en: 'Why does the writer end with a question from an unknown voice?' },
+      options: [
+        { nl: 'Om de route uit te leggen', en: 'To explain the route' },
+        { nl: 'Om je te laten raden wie er achter de deur staat', en: 'To make you wonder who is behind the door' },
+        { nl: 'Om te vertellen hoe je brood bakt', en: 'To tell you how to bake bread' }
+      ], answer: 1, explain: { nl: 'Je krijgt een aanwijzing, maar de deur is nog dicht.', en: 'You get a clue, but the door is still closed.' } }
+  ]
+},
+{
+  level: 6, emoji: '🥖', scene: 'kitchen', more: true,
+  title: { nl: 'Brood voor twee', en: 'Bread for two' },
+  recap: { nl: 'Nachtwaker Musa bracht Noer, de kat van Farid, naar het paleis. Ze wees de weg naar een oude bakkerij. Achter de deur vroeg iemand naar zijn kat.',
+    en: 'Musa the watchman brought Farid’s cat Noor to the palace. She led the way to an old bakery. Someone behind the door asked about his cat.' },
+  teaser: { nl: 'Wie heeft een kaart van het paleis op de bodem van de broodmand getekend?', en: 'Who drew a map of the palace on the bottom of the bread basket?' },
+  text: {
+    nl: [
+      '“Ik heb je kat”, zei Karim tegen de dichte deur. “Heb jij misschien een linkerslof voor mij?” Het bleef even stil. Toen klonk er een lach die Zadi nooit eerder had gehoord. Een lage brom, gevolgd door drie hoge piepjes. “Nog altijd dezelfde slechte grappen!”',
+      'De deur zwaaide open. Daar stond Farid, wit van het meel. Hij keek naar de blote voet van zijn vriend. “O”, zei hij. “Deze keer is het geen grap.” Eerst gaven de twee mannen elkaar een lange knuffel. Toen kreeg Karim een slof. Een rechter. Die paste ook, als hij zijn tenen een beetje krom hield.',
+      'Musa stak zijn hoofd om de deur. “Hebt u Noer hier ooit naar buiten gelaten?” Farid knikte. “Op de dag van mijn vertrek. Sindsdien past mijn zus op haar.”',
+      '“Mijn moeder is weer beter”, vertelde Farid. “Gisteren kwam ik terug uit Samarra. Ik dacht dat je niets meer met me te maken wilde hebben. Maar onze afspraak wilde ik toch nakomen.” Hij wees naar twee platte broden. “Elke eerste dag van de lente bakken we samen brood. Dat doen we al sinds we zo klein waren als jij.”',
+      'Hij keek naar Zadi. “Zo klein?” zei ze. “Ik ben al tien!” Noer sprong op tafel en snoof aan het meel. Hatsjie! Nu had zelfs de kat een witte snor.',
+      'Terwijl het brood in de oven zat, vertelde de sultan over de brieven. “Morgen zou Bashir je gaan halen”, besloot hij. Farid dacht even na. “Laat hem dan hier komen. Ik wil graag van hemzelf horen waarom ik twee lentes alleen heb gebakken.”',
+      'De volgende ochtend stond Bashir voor de deur. In zijn armen droeg hij de negentien andere brieven. Hij had de hele nacht gezocht. “Ik durfde niet te zeggen dat ik bang was”, zei hij. “En toen durfde ik niet meer te zeggen wat ik had gedaan.”',
+      'Farid schoof een krukje bij. “Ga zitten. Het duurt wel even om negentien brieven te lezen.” Hij brak het eerste brood in drie stukken. Het tweede gaf hij aan Zadi, in een mandje met een rood kleedje.',
+      'Op de terugweg tilde Zadi het brood op om een stukje af te breken. Het kleedje gleed opzij. Op de bodem van de mand zag ze een plattegrond van het paleis. Er stond een trap op die ze nog nooit had gezien. En boven aan die trap stond haar naam.'
+    ],
+    en: [
+      '“I have your cat,” Karim said to the closed door. “Any chance you have a left slipper for me?” There was a pause. Then came a laugh that Zadi had never heard before. A low rumble followed by three high squeaks. “Still the same bad jokes!”',
+      'The door swung open. There stood Farid, white with flour. He looked at his friend’s bare foot. “Oh,” he said. “This time it isn’t a joke.” First the two men gave each other a long hug. Then Karim got a slipper. A right one. It fit too, if he curled his toes a little.',
+      'Musa peered round the door. “Did you ever let Noor out here?” Farid nodded. “On the day I left. My sister has looked after her ever since.”',
+      '“My mother is well again,” said Farid. “I came back from Samarra yesterday. I thought you wanted nothing more to do with me. But I still wanted to keep our promise.” He pointed at two flat loaves. “We bake bread together on the first day of spring every year. We’ve done that since we were as little as you.”',
+      'He looked at Zadi. “Little?” she said. “I’m ten already!” Noor jumped onto the table and sniffed the flour. Achoo! Now even the cat had a white moustache.',
+      'While the bread was in the oven, the sultan told him about the letters. “Bashir was going to fetch you tomorrow,” he finished. Farid thought for a moment. “Then ask him to come here. I’d like to hear from him why I spent two springs baking alone.”',
+      'The next morning Bashir stood in the doorway. In his arms he carried the other nineteen letters. He had spent all night looking for them. “I didn’t dare say I was afraid,” he said. “And then I didn’t dare say what I’d done.”',
+      'Farid pulled up a stool. “Sit down. It will take a while to read nineteen letters.” He broke the first loaf into three pieces. He gave the second one to Zadi in a basket with a red cloth.',
+      'On her way back Zadi lifted the bread to break off a piece. The cloth slipped aside. At the bottom of the basket she saw a map of the palace. It showed a staircase she had never seen before. And at the top of the stairs was her name.'
+    ]
+  },
+  words: [
+    { nl: 'nakomen', en: 'to keep', defNl: 'doen wat je hebt beloofd', defEn: 'to do what you promised' },
+    { nl: 'plattegrond', en: 'map', defNl: 'tekening van een plek van bovenaf', defEn: 'a drawing of a place seen from above' },
+    { nl: 'krukje', en: 'stool', defNl: 'kleine stoel zonder rugleuning', defEn: 'small seat without a back' }
+  ],
+  questions: [
+    { id:'q1', type:'mc', skill:'gevolgtrekking',
+      q:{ nl:'Waarom lacht Farid eerst om de vraag naar een slof?', en:'Why does Farid laugh at the question about a slipper at first?' },
+      options:[
+        { nl:'Hij ziet dat Karim een slof mist.', en:'He sees Karim is missing a slipper.' },
+        { nl:'Hij denkt dat Karim weer een grap maakt.', en:'He thinks Karim is joking again.' },
+        { nl:'Hij moet lachen om het meel.', en:'He is laughing at the flour.' }
+      ], answer:1, explain:{ nl:'De deur is nog dicht. Pas later ziet hij de blote voet.', en:'The door is still shut. Only later does he see the bare foot.' } },
+    { id:'q2', type:'find', skill:'letterlijk',
+      q:{ nl:'Welke zin laat zien dat het zoeken Bashir veel tijd heeft gekost?', en:'Which sentence shows that the search took Bashir a long time?' },
+      options:[
+        { nl:'De deur zwaaide open.', en:'The door swung open.' },
+        { nl:'Hij had de hele nacht gezocht.', en:'He had spent all night looking for them.' },
+        { nl:'Farid schoof een krukje bij.', en:'Farid pulled up a stool.' }
+      ], answer:1, explain:{ nl:'“De hele nacht” zegt hoe lang hij bezig was.', en:'“All night” tells you how long he spent.' } },
+    { id:'q3', type:'tf', skill:'gevolgtrekking',
+      q:{ nl:'Bashir heeft Farid teruggebracht uit Samarra.', en:'Bashir brought Farid back from Samarra.' },
+      answer:false, explain:{ nl:'Farid was al terug voordat Bashir op reis zou gaan.', en:'Farid was already back before Bashir was due to set out.' } },
+    { id:'q4', type:'multi', skill:'letterlijk',
+      q:{ nl:'Welke twee dingen horen bij de afspraak van de vrienden?', en:'Which two things are part of the friends’ promise?' },
+      options:[
+        { nl:'Samen bakken', en:'Baking together' },
+        { nl:'Brieven schrijven', en:'Writing letters' },
+        { nl:'De eerste lentedag', en:'The first day of spring' },
+        { nl:'Katten voeren', en:'Feeding cats' }
+      ], answer:[0,2], explain:{ nl:'Al van jongs af aan bakken ze brood als de lente begint.', en:'Since childhood they have baked bread at the start of spring.' } },
+    { id:'q5', type:'mc', skill:'verwijswoorden',
+      q:{ nl:'“Het tweede gaf hij aan Zadi.” Waarnaar verwijst “het tweede”?', en:'“He gave the second one to Zadi.” What is “the second one”?' },
+      options:[{nl:'Het brood',en:'The loaf'},{nl:'Het krukje',en:'The stool'},{nl:'Het mandje',en:'The basket'}],
+      answer:0, explain:{ nl:'Hij breekt het eerste brood. Het andere is voor Zadi.', en:'He breaks the first loaf. The other is for Zadi.' } },
+    { id:'q6', type:'order', skill:'volgorde',
+      q:{ nl:'Zet de ontdekkingen op volgorde.', en:'Put the discoveries in order.' },
+      items:[
+        {nl:'Farid ziet de blote voet.',en:'Farid sees the bare foot.'},
+        {nl:'Farid hoort wat er met de brieven is gebeurd.',en:'Farid learns what happened to the letters.'},
+        {nl:'Bashir vertelt waar hij bang voor was.',en:'Bashir explains what he feared.'},
+        {nl:'Zadi ziet een onbekende trap op de plattegrond.',en:'Zadi sees unfamiliar stairs on the map.'}
+      ], answer:[0,1,2,3], explain:{ nl:'De eerste twee dingen gebeuren ’s avonds, de andere twee de volgende ochtend.', en:'The first two happen in the evening, the other two the next morning.' } },
+    { id:'q7', type:'mc', skill:'hoofdgedachte',
+      q:{ nl:'Waarom past de titel “Brood voor twee” uiteindelijk niet helemaal meer?', en:'Why does “Bread for two” no longer quite fit at the end?' },
+      options:[
+        { nl:'De oven werkt niet.', en:'The oven does not work.' },
+        { nl:'Noer eet het brood op.', en:'Noor eats the bread.' },
+        { nl:'De vrienden delen hun brood ook met anderen.', en:'The friends share their bread with others too.' }
+      ], answer:2, explain:{ nl:'Er is ook plaats voor Bashir en Zadi krijgt een heel brood mee.', en:'There is room for Bashir too, and Zadi gets a whole loaf to take home.' } }
   ]
 }
   ]

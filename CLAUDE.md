@@ -516,3 +516,17 @@ continuation chapters to the library later, make it easier for age 9–10."
   with a story of his own). Chapter 4 reads at the low end of level 6 on purpose.
 - Docs updated: README (14 books, 4 sagas), CHANGELOG.
 - Checks: `validate.js`, `puzzles.mjs`, `smoke.mjs` all clean (validate, puzzles, smoke).
+
+### Mini-avontuur and Zadi chapters 5–6
+
+- The home screen and school reading hub can open `Mini` without creating a
+  school profile. Its shared star shelf uses `leeskampioen.mini.v1`.
+  Keep `mini` outside the school clock and diploma popups.
+- `data/mini.js` holds the younger audience’s 12 picture stories. Serve the
+  local fonts, WebP images and Three.js bundle with the HTML. The artwork
+  layout and bundle recipe are in `assets/README.md`.
+- `nachten` now has six chapters. The next clue is the map in the bread
+  basket. Old diploma holders retain writing access. The preschool retelling
+  has its own ending at the reunion.
+- Run `node tools/mini.mjs` alongside the three existing checks. It uses
+  Playwright, serves only local assets and simulates device speech.

@@ -5,6 +5,17 @@ All notable changes to Leeskampioen are recorded here. Format loosely follows
 
 ## Unreleased
 
+### Mini-avontuur and the return of Farid
+
+- Added 12 illustrated Dutch and English read-aloud stories for ages 3–5.
+  Six follow Zadi and Noer. Matching pairs, colours, shapes and counting use
+  Three.js with a CSS fallback and a shared local collection of stars.
+- Added chapters 5 and 6 of *Zadi en de duizend verhalen* and 14 questions.
+  The reading hub shows the next chapter. Children who already earned the
+  book diploma keep access to their writing.
+- Redesigned the profile picker and reading hub. Fonts and artwork load
+  locally. Browser tests cover the preschool activities and new chapters.
+
 ### Added — a 1001-nights style saga: "Zadi en de duizend verhalen" (2026-10-16)
 Prompted by: "Add more reading stories, similar to the 1001 nights story, with
 continuation chapters added to the library later. Make it easier for 9–10

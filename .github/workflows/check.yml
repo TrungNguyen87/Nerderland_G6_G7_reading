@@ -28,6 +28,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Play the mini stories and 3D games offline
+        run: node tools/mini.mjs
       - name: Play the whole game in a browser
         run: node tools/smoke.mjs
       - name: Play the puzzles, strategy game, escape rooms and sagas

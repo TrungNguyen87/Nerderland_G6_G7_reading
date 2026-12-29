@@ -43,7 +43,7 @@ const Books = (function () {
   /* het hoofdstuk dat nu aan de beurt is: open en nog niet gelezen */
   function upNext(ser) {
     const best = Store.player.best || {};
-    return chapters(ser).filter(function (c) { return !best[c.id] && Ladder.chapterUnlocked(c); })[0] || null;
+    return chapters(ser).filter(function (c) { return (!best[c.id] || !best[c.id].stars) && Ladder.chapterUnlocked(c); })[0] || null;
   }
 
   /* ---- de plank bovenaan het leestabblad ---- */
@@ -225,7 +225,8 @@ const Books = (function () {
     if (!box) return;
     const keep = readForm();
     box.innerHTML = '';
-    if (!Ladder.bookDone(ser)) {
+    /* Een vervolg mag een eerder verdiend schrijfboek niet afsluiten. */
+    if (!Ladder.bookDone(ser) && !Ladder.has('book:' + ser.id)) {
       box.className = 'card book-write locked';
       box.textContent = '✍️ ' + t('bookWriteLocked');
       return;
@@ -325,7 +326,7 @@ const Books = (function () {
     box.appendChild(chips);
 
     /* dezelfde tekst als net: opnieuw tekenen (taalwissel) mag niets kwijtraken */
-    const ctx = ser.id + ':' + editIdx;
+    const ctx = Store.activeProfileId + ':' + ser.id + ':' + editIdx;
     const cur = keep && formCtx === ctx ? keep
       : editIdx === -1 ? (drafts()[ser.id] || { title: '', text: '' })
         : { title: list[editIdx].title || '', text: list[editIdx].text || '' };
@@ -409,7 +410,7 @@ const Books = (function () {
 
   return {
     renderShelf: renderShelf, openShelf: openShelf, openBook: openBook, renderBook: renderBook,
-    nextChapter: nextChapter, gradeLabel: gradeLabel, current: function () { return current; },
+    upNext: upNext, nextChapter: nextChapter, gradeLabel: gradeLabel, current: function () { return current; },
     writtenCount: writtenCount, MIN_WORDS: MIN_WORDS
   };
 })();

@@ -1,7 +1,7 @@
 # 📚 Leeskampioen
 
-An interactive **reading and spelling** game for **Dutch primary school groups 6,
-7 and 8** (ages 9–12). The stories and the spelling exercises are in Dutch, with
+A Dutch reading game with **Mini-avontuur for ages 3–5** and a **reading and
+spelling programme for Dutch primary school groups 6, 7 and 8** (ages 9–12). The stories and the spelling exercises are in Dutch, with
 one button that translates the interface into English, plus a parent area where
 you can download a report at the end of the day.
 
@@ -12,11 +12,24 @@ you can download a report at the end of the day.
 
 ## What is in it
 
-**Three tabs, sharing the same XP, coins, badges and report:**
+**Ages 3–5** — Choose **Mini-avontuur** on the home screen. No name or typing
+is needed. Tap the speaker to hear a page again, turn the page at your own
+pace, then pick the picture that answers the question. The six illustrated
+Zadi episodes take a gentle detour on a flying carpet on the way to find
+Farid. Six other stories feature animals, a dinosaur and a little robot.
+Switch between Dutch and English at any time. Narration uses the device’s
+speech synthesis and depends on available voices.
+
+Find pairs, match colours and shapes, or count one to five stars. The four
+games have no timer or penalties. Completed stories and games earn stars on
+a shared shelf in this browser, separate from school profiles and reports.
+
+**Groups 6–8** — Choose a reader or make a profile. Three tabs share XP,
+coins, badges and a report.
 
 | | |
 |---|---|
-| 📖 **Lezen** | 166 stories · 1193 questions · 10 worlds · 6 difficulty levels, up to groep 8 · 14 serial stories: ten books whose three chapters climb from groep 6 to groep 8, and four four-chapter sagas that are *still going* (“wordt vervolgd”) — and a finished book lets the child write the next chapter themselves |
+| 📖 **Lezen** | 168 stories · 1207 questions · 10 worlds · 6 difficulty levels, up to groep 8 · 14 serial stories: ten books whose three chapters climb from groep 6 to groep 8, and four longer sagas that are *still going* (“wordt vervolgd”) — and a finished book lets the child write the next chapter themselves |
 | ✍️ **Spelling** | 767 exercises · 29 spelling rules (8 of them new in groep 8) · 108 sets — plus a 📅 **daily dictation** that is different every day (with a 30-day calendar) and an endless ⚡ **verb trainer** for d, t or dt |
 | 🎮 **Spellen** | Fourteen games in five kinds — arcade, adventure & platform, **reading puzzles** (a detective logic puzzle, a treasure map you follow from a text, a story you put back in order), strategy (castle defence, Connect Four against a computer) and **escape rooms** — each with three levels (groep 6, 7, 8), a deck of 90 riddles, plus the 🗃️ Woordkist for daily spaced-repetition micro-learning |
 | 🎓 **Diploma's** | Mastered an easy level? It closes with a diploma, and the button goes straight to the next level up |
@@ -65,9 +78,9 @@ end?") and the next one opens with a short recap. A chapter opens once the
 previous one has at least ⭐; reading the last chapter earns the book diploma
 and a gift box.
 
-**A story does not have to stop.** The four newest books are *sagas* of four
-chapters (levels 2, 3, 4 and 6) marked `more: true`: after the last chapter
-the bookshelf shows a dashed "Wordt vervolgd…" card, and a fifth chapter is
+**A story does not have to stop.** The four newest books are *sagas* of four or six
+chapters marked `more: true`. After the last chapter
+the bookshelf shows a dashed "Wordt vervolgd…" card, and a new chapter is
 one more object in the book's data file (see *Adding your own stories*).
 Once a book is finished the child can also **write the next chapter
 themselves**: a panel with three writing ideas (book-specific ones first),
@@ -91,7 +104,7 @@ wrote (escaped, so nothing a child types can break the page).
 | 🕵️ Detectivebureau Kruimel ✨ | Mystery | Fenna, Yassin and little Pepijn solve everything from a garden shed — until a riddle-writer who calls themselves De Raadselaar starts sending them clues. 4 chapters, still going |
 | 🦦 Een otter in de gracht ✨ | Animals | Sanne finds out who is stealing grandpa's fish from his houseboat: a young otter that cannot reach its mother. Real otter facts, a neighbourhood meeting and a plank over a lock. 4 chapters, still going |
 | 🐉 De wachters van de Dom ✨ | History | A little gargoyle on the Dom Tower in Utrecht is afraid of heights and needs Lotte to find the tower's lost Heart before the storm — with the real 1674 tornado behind it. 4 chapters, still going |
-| 🪔 Zadi en de duizend verhalen ✨ | World | Inspired by *One Thousand and One Nights*, but short and simple: sultan Karim has not laughed for years, until ten-year-old Zadi tells him a story that stops at the most exciting moment — so he has to come back tomorrow. A parrot, a flying carpet and a hidden letter. 4 chapters, still going |
+| 🪔 Zadi en de duizend verhalen ✨ | World | Inspired by *One Thousand and One Nights*, but short and simple: sultan Karim has not laughed for years, until ten-year-old Zadi tells him a story that stops at the most exciting moment — so he has to come back tomorrow. A parrot, a flying carpet, a hidden letter and a night watchman following a cat to an old bakery. 6 chapters, still going |
 
 The chapters are ordinary stories in `data/series.*.js` (see *Adding your
 own stories*); they do not count towards a world's levels.
@@ -624,7 +637,7 @@ Three more fields make an item harder to reach:
 
 ## Checking your changes
 
-Two commands, no build step:
+No build step is needed.
 
 ```bash
 node tools/validate.js     # checks every story and exercise
@@ -637,7 +650,9 @@ pointing outside its own option list, a duplicate id, a level with no story, a
 summary of the whole database and exits non-zero if anything is wrong.
 
 ```bash
-npm install playwright     # once
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium   # skip if using PLAYWRIGHT_CHROMIUM
+node tools/mini.mjs        # both 3D and fallback modes, no external requests
 node tools/smoke.mjs       # plays the game in a real browser
 ```
 
@@ -674,7 +689,7 @@ clue needed), treasure maps (the text really leads to the treasure) and story
 puzzles, checks that the computer in Woordvier gets stronger per level, plays
 each game with real clicks (right and wrong), solves all three escape rooms by
 reading the data, reads a whole saga chapter by chapter, writes a chapter of
-its own, checks the parent report and the phone layout.
+its own, checks the parent report, plays the two new Zadi chapters and checks the phone layout.
 
 These also run automatically on GitHub for every push and pull request
 (`.github/workflows/check.yml`), and the Pages deploy refuses to publish if
@@ -682,12 +697,19 @@ These also run automatically on GitHub for every push and pull request
 
 ## Technical
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
-Works offline and straight from `file://`.
+Plain HTML, CSS and JavaScript. Open `index.html` without a build or package
+install. Three.js renders the 3D stars and toys through WebGL 2. HTML buttons
+and CSS pictures keep the activities playable without WebGL. All illustrations,
+fonts and the Three.js browser bundle ship with the game. See
+[the asset notes](assets/README.md) for licences and the bundle recipe.
 
 ```
 index.html              the whole screen structure
 css/style.css           styling and animation
+css/adventure.css       home, reading hub and Mini-avontuur
+data/mini.js            bilingual picture stories, questions and answers
+js/mini.js              preschool story shelf and four games
+js/magic.js             Three.js scenes shared by home and the preschool games
 js/i18n.js              every interface string, in NL and EN
 js/audio.js             sound effects (WebAudio) and read-aloud (SpeechSynthesis)
 js/fx.js                confetti, background, the owl
@@ -717,6 +739,7 @@ data/facts.js           Oscar's "did you know?" facts, five per world
 data/idioms.js          the groep 8 sayings for the Woordkist
 tools/validate.js       checks the data (no dependencies)
 tools/autopilot.mjs     optional: plays a full round of every arcade game with real physics
+tools/mini.mjs          checks the picture stories, games and offline assets
 tools/smoke.mjs         plays the game in a browser (needs playwright)
 tools/puzzles.mjs       plays the new puzzles, strategy game, escape rooms and a saga in depth (needs playwright)
 ```
@@ -727,6 +750,6 @@ The in-game language stays Dutch by default; these docs are in English.
 
 Ideas, a question that seems wrong, or something your child would love to
 see? Email **[nxtrung87@gmail.com](mailto:nxtrung87@gmail.com?subject=Leeskampioen%20feedback)**.
-The address is also on the home screen, in the parent area and at the bottom
+The address is also under **Voor ouders** on the home screen, in the parent area and at the bottom
 of every downloaded report. The game itself never sends anything: a mail is
 only ever something you write and send yourself.

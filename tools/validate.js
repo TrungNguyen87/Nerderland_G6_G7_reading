@@ -759,6 +759,31 @@ try {
   err('js/i18n.js', 'could not be loaded: ' + e.message);
 }
 
+/* Each picture story needs matching pages and two distinct choices.
+   The first choice is correct before shuffling. */
+const minis = W.MINI_BOOKS || [];
+const miniIds = new Set();
+if (!minis.length) err('mini', 'missing picture stories');
+minis.forEach(function (b) {
+  const where = 'mini ' + b.id;
+  if (!b.id || miniIds.has(b.id)) err(where, 'missing or repeated id');
+  miniIds.add(b.id);
+  bilingual(where, b.title, 'title');
+  bilingual(where, b.pages, 'pages');
+  bilingual(where, b.ask, 'ask');
+  if (!Array.isArray(b.pages?.nl) || !Array.isArray(b.pages?.en) || b.pages.nl.length !== b.pages.en.length) {
+    err(where, 'need the same number of pages in both languages');
+  }
+  if (!Array.isArray(b.options) || b.options.length !== 2) err(where, 'need two choices');
+  else {
+    b.options.forEach(function (o, i) {
+      bilingual(where, o, 'option ' + i);
+      if (!o.icon) err(where, 'missing picture');
+    });
+    if (b.options[0].icon === b.options[1].icon) err(where, 'duplicate picture');
+  }
+});
+
 const usedKeys = new Set();
 html.replace(/data-i18n="([^"]+)"/g, function (_, k) { usedKeys.add(k); return _; });
 /* every script under js/ that index.html loads (the games in js/games/ too) */
@@ -841,6 +866,7 @@ console.log('  fun facts     : ' + FACTS.length);
 console.log('  idioms        : ' + IDIOMS.length);
 console.log('  escape rooms  : ' + ESCAPES.length + ' cases, ' + escapeRooms + ' rooms');
 console.log('  riddles       : ' + RIDDLES.length + ' (' + [1, 2, 3].map(function (lv) { return 'lv' + lv + ' ' + riddlesPerLevel[lv]; }).join(', ') + ')');
+console.log('  mini stories  : ' + minis.length);
 console.log('  serial stories: ' + SERIES.length + ' books, ' + STORIES.filter(function (s) { return s.series; }).length + ' chapters');
 console.log('  groep 8       : ' + STORIES.filter(function (s) { return s.level === 6; }).length + ' stories, ' +
             CATS.filter(function (c) { return c.grade === 8; }).length + ' new spelling rules, ' +

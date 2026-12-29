@@ -471,6 +471,27 @@ try {
   else if (/<script>alert/.test(html)) bad('the HTML report did not escape what the child typed');
   else ok('the parent report shows the chapters the child wrote, and what they typed is escaped');
 
+  /* A returning Zadi reader had finished the previous four chapters. */
+  await evalIn(() => {
+    for (let n = 1; n <= 4; n++) Store.player.best['nachten-' + n] = { stars: 3, correct: 7, total: 7 };
+    S.mode = 'read';
+    renderWorlds();
+    show('worlds');
+  });
+  if (!/De lantaarn van Musa/.test(await sel('#featured-next').innerText())) bad('Zadi does not resume at the new chapter');
+  await sel('#featured-book').click();
+  await sel('[data-story="nachten-5"]').click();
+  for (const n of [5, 6]) {
+    await page.waitForSelector('#screen-read.active');
+    if (await evalIn(() => S.story.id) !== 'nachten-' + n) bad('unexpected Zadi chapter ' + n);
+    await sel('#btn-done-reading').click();
+    await answerStory('nachten-' + n);
+    await closeDiplomas();
+    if (n === 5) await sel('#btn-continue').click();
+  }
+  if (!(await sel('#btn-write-next').isVisible())) bad('missing writing prompt after Zadi chapter 6');
+  else ok('Zadi resumes at chapter 5 and both new chapters play through');
+
   /* =================================================================
      9. Op een telefoon past alles
      ================================================================= */

@@ -271,7 +271,7 @@ const Ladder = (function () {
   }
   /* nooit over een lopend spel, verhaal of oefening heen: dan wachten we
      tot het kind weer op een rustig scherm is */
-  const BUSY = ['arcade', 'read', 'quiz', 'spell', 'flits', 'woordkist'];
+  const BUSY = ['mini', 'arcade', 'read', 'quiz', 'spell', 'flits', 'woordkist'];
   function openNext() {
     if (current || !queue.length) return;
     if (BUSY.indexOf(S.screen) !== -1) { setTimeout(openNext, 1000); return; }

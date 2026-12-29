@@ -18,7 +18,7 @@ Pick one of the two routes below. **Route A** needs no terminal at all.
 
 You do not have to publish it to test it. Download the folder and
 **double-click `index.html`**. Everything works locally, including the report
-downloads. Only the font looks slightly different when you are offline.
+downloads. Keep the `assets/` and `js/vendor/` folders with the game for offline use. Read-aloud needs a supported device voice.
 
 ---
 

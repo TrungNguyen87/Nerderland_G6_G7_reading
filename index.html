@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leeskampioen · Lezen groep 6-8</title>
-<meta name="description" content="Nederlands lees- en spellingspel voor groep 6, 7 en 8, met arcadespellen, een Woordkist, Engelse vertaling en een voortgangsrapport voor ouders.">
+<title>Leeskampioen · Lezen, luisteren en spelen</title>
+<meta name="description" content="Voorleesverhalen en spelletjes voor 3–5 jaar en een lees- en spellingspel voor groep 6, 7 en 8, met arcadespellen, een Woordkist, Engelse vertaling en een voortgangsrapport voor ouders.">
 <meta name="theme-color" content="#6c4cf1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/puzzles.css">
+<link rel="stylesheet" href="css/adventure.css">
 </head>
 <body>
 
@@ -53,40 +51,74 @@
 
 <main id="app">
 
-<!-- ============ HOME ============ -->
+<!-- ============ HOME & MINI ============ -->
+<div id="welcome-tools">
+  <button id="info-open" class="sky-btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m2 2q4 1 4 6"/></svg>
+    <span data-i18n="grownups">Voor ouders</span>
+  </button>
+  <div class="spacer"></div>
+  <button id="welcome-sound" class="sky-btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg>
+  </button>
+  <button id="welcome-lang" class="sky-btn" title="Nederlands / English"><span class="country"></span><span id="welcome-lang-code">NL</span></button>
+</div>
+<dialog id="welcome-info" class="parchment" aria-labelledby="info-title">
+  <form method="dialog"><button class="sky-btn" aria-label="OK">✕</button></form>
+  <h2 id="info-title" data-i18n="grownups"></h2>
+  <p data-i18n="infoMini"></p>
+  <p data-i18n="infoSchool"></p>
+  <p data-i18n="privacyNote"></p>
+  <p><span data-i18n="feedbackText"></span> <a href="mailto:nxtrung87@gmail.com?subject=Leeskampioen%20feedback">nxtrung87@gmail.com</a></p>
+</dialog>
 <section id="screen-home" class="screen active">
   <div class="hero">
-    <div class="logo-wrap">
-      <div class="logo-emoji">📚</div>
-      <h1 class="logo">Lees<span>kampioen</span></h1>
-      <p class="tagline" data-i18n="tagline">Word beter in lezen. Eén verhaal per keer.</p>
+    <div class="mascot">
+      <h1 class="wordmark" aria-label="Leeskampioen"><span>Lees</span><span>kampioen</span></h1>
+      <button id="fox" type="button" aria-label="ABC"><img src="assets/fox.webp" alt=""></button>
+      <div id="magic" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
     </div>
-
-    <div id="profile-picker" class="card home-card hidden">
-      <label class="field-label" data-i18n="whoIsPlaying">Wie speelt er?</label>
-      <div id="profile-chips" class="profile-chips"></div>
-      <button id="btn-new-player" class="ghost-btn" data-i18n="newPlayerBtn">➕ Nieuwe speler</button>
-      <p class="mini-note" data-i18n="privacyNote">Alles blijft op dit apparaat. Niets wordt verstuurd.</p>
+    <div class="welcome parchment">
+      <div id="profile-picker" class="hidden">
+        <h2 data-i18n="whoIsPlaying"></h2>
+        <div id="profile-chips" class="profile-chips"></div>
+        <button id="btn-new-player" class="go" data-i18n="newPlayerBtn"></button>
+      </div>
+      <div id="new-player-form">
+        <h2 data-i18n="welcomeTitle">Welkom!</h2>
+        <label class="field-label" for="input-name" data-i18n="yourName"></label>
+        <div class="name-field">
+          <input id="input-name" class="text-input" maxlength="16" placeholder="Vul je naam in" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 11-11q2-2 4 0l1 1q2 2 0 4L9 20l-6 1zM14 5l5 5M4 15l5 5"/></svg>
+        </div>
+        <div class="field-label" id="pick-label" data-i18n="chooseAvatar"></div>
+        <div class="heroes" role="group" aria-labelledby="pick-label">
+          <button id="prev-heroes" class="round-arrow" aria-label="←"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div id="avatar-picker"></div>
+          <button id="next-heroes" class="round-arrow" aria-label="→"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <button id="btn-start" class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></svg><span data-i18n="startBtn"></span></button>
+        <button id="btn-cancel-new" class="ghost-btn hidden" data-i18n="backToProfiles"></button>
+      </div>
+      <div class="or"><span data-i18n="or"></span></div>
+      <button class="mini-entry" id="btn-mini">
+        <i class="face" style="--x:33.33%;--y:37%"></i>
+        <span data-i18n="miniTitle"></span>
+        <small data-i18n="miniAge"></small>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
     </div>
-
-    <div id="new-player-form" class="card home-card">
-      <label class="field-label" data-i18n="yourName">Hoe heet je?</label>
-      <input id="input-name" class="text-input" maxlength="16" placeholder="Bijv. Daan" autocomplete="off">
-
-      <label class="field-label" data-i18n="chooseAvatar">Kies je held</label>
-      <div id="avatar-picker" class="avatar-picker"></div>
-
-      <button id="btn-start" class="big-btn" data-i18n="startBtn">Start het avontuur 🚀</button>
-      <button id="btn-cancel-new" class="ghost-btn hidden" data-i18n="backToProfiles">← Terug</button>
-      <p class="mini-note" data-i18n="privacyNote">Alles blijft op dit apparaat. Niets wordt verstuurd.</p>
-    </div>
-
-    <p class="home-feedback"><span data-i18n="feedbackText">Tips, ideeën of een foutje gezien? Mail ons:</span> <a class="mail-link" href="mailto:nxtrung87@gmail.com?subject=Leeskampioen%20feedback">nxtrung87@gmail.com</a></p>
   </div>
+  <div class="device-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg><span data-i18n="savedHere"></span></div>
 </section>
+<section id="screen-mini" class="screen"></section>
 
 <!-- ============ WORLDS ============ -->
 <section id="screen-worlds" class="screen">
+  <div class="hub">
+    <button id="hub-profiles" class="sky-btn" data-i18n="switchReader"></button>
+    <button id="hub-mini" class="sky-btn"><span data-i18n="miniTitle"></span> · <span data-i18n="miniAge"></span></button>
+  </div>
   <div id="today-card" class="card today-card hidden">
     <div class="today-head">
       <span id="today-avatar" class="today-avatar">🦸</span>
@@ -127,6 +159,11 @@
   </div>
   <h2 id="worlds-title" class="screen-title">Kies een wereld</h2>
   <p id="worlds-sub" class="screen-sub">Waar wil je vandaag over lezen?</p>
+  <button id="featured-book">
+    <span class="picture"></span>
+    <span><small data-i18n="featured"></small><b></b><span id="featured-next"></span></span>
+    <span aria-hidden="true">➜</span>
+  </button>
   <div id="series-shelf" class="series-shelf"></div>
   <div id="world-grid" class="world-grid"></div>
   <div id="spell-grid" class="world-grid hidden"></div>
@@ -611,6 +648,7 @@
 <script src="data/series.otter.js"></script>
 <script src="data/series.dom.js"></script>
 <script src="data/series.nachten.js"></script>
+<script src="data/mini.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/fx.js"></script>
@@ -634,5 +672,8 @@
 <script src="js/games/fourrow.js"></script>
 <script src="js/games/escape.js"></script>
 <script src="js/woordkist.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/magic.js"></script>
+<script src="js/mini.js"></script>
 </body>
 </html>

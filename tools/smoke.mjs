@@ -1097,8 +1097,12 @@ try {
           const right = Arcade.state().duels[Arcade.state().game.qi].right;
           return [...document.querySelectorAll('#arc-panel .td-opt')].findIndex(b => b.lastChild.textContent === right);
         });
+        if (n < 0) throw new Error('Castle: correct option missing for question ' + (i + 1));
         await page.locator('#arc-panel .td-opt').nth(n).click();
-        await page.waitForTimeout(800);
+        /* Feedback lasts 0.7 seconds of game time. On slow GPUs the engine
+           caps its frame step, so 800 ms of wall time can still show the
+           disabled options from the previous question. */
+        await page.waitForFunction(index => Arcade.state().game.qi === index + 1, i);
       }
       const box = await sel('#arc-canvas').boundingBox();
       const spot = await page.evaluate(() => Arcade.state().game.spots[2]);

@@ -3,12 +3,21 @@
    De verhalen zelf hebben hun eigen nl/en velden in data/.
    ===================================================================== */
 const I18N = {
-  tagline:        { nl: 'Word beter in lezen. Eén verhaal per keer.', en: 'Get better at reading. One story at a time.' },
+  welcomeTitle:   { nl: 'Welkom!', en: 'Welcome!' },
+  switchReader:   { nl: '← Andere speler', en: '← Switch player' },
+  grownups:       { nl: 'Voor ouders', en: 'For parents' },
+  infoMini:       { nl: 'Voor 3–5 jaar. Kies Mini-avontuur zonder een naam in te vullen. Lees samen met Zadi of speel met kleuren, vormen en aantallen. De voorleesstem hangt af van je apparaat.', en: 'Ages 3–5. Choose Mini adventure without entering a name. Read with Zadi or play with colours, shapes and numbers. Read-aloud voices depend on your device.' },
+  infoSchool:     { nl: 'Groep 6–8. Kies een naam en een held om te lezen, te spellen en te spelen. Open na de start de grafiek bovenaan voor het ouderrapport. Gebruik voor elk kind een eigen speler.', en: 'Groups 6–8. Choose a name and a hero to read, spell and play. Open the chart at the top after starting to see the parent report. Use a separate player for each child.' },
+  savedHere:      { nl: 'Je voortgang blijft op dit apparaat', en: 'Your progress stays on this device' },
+  or:             { nl: 'of', en: 'or' },
+  miniTitle:      { nl: 'Mini-avontuur', en: 'Mini adventure' },
+  miniAge:        { nl: '3–5 jaar', en: 'Ages 3–5' },
+  featured:       { nl: 'Nieuwe aflevering', en: 'New chapter' },
   yourName:       { nl: 'Hoe heet je?',            en: 'What is your name?' },
   chooseAvatar:   { nl: 'Kies je held',            en: 'Choose your hero' },
-  startBtn:       { nl: 'Start het avontuur 🚀',   en: 'Start the adventure 🚀' },
+  startBtn:       { nl: 'Start avontuur',   en: 'Start adventure' },
   whoIsPlaying:   { nl: 'Wie speelt er?',          en: 'Who is playing?' },
-  newPlayerBtn:   { nl: '➕ Nieuwe speler',         en: '➕ New player' },
+  newPlayerBtn:   { nl: '+ Nieuwe speler',         en: '+ New player' },
   backToProfiles: { nl: '← Terug',                 en: '← Back' },
   pWhichPlayer:   { nl: 'Welke speler bekijk je?', en: 'Which player are you viewing?' },
   privacyNote:    { nl: 'Alles blijft op dit apparaat. Er wordt niets verstuurd.',
@@ -616,7 +625,7 @@ const BADGES = [
   { id: 'allgames', emoji: '🎮', nl: 'Allround gamer',   en: 'All-round gamer',  dNl: 'Elk spel in de speelhal minstens één keer gespeeld', dEn: 'Played every game in the arcade at least once' }
 ];
 
-const AVATARS = ['🦸','🦹','🧙','🥷','🦊','🐯','🐼','🐸','🦉','🐙','🤖','👽','🦖','🦄','🐝','🐢'];
+const AVATARS = ['🦸','🦊','🐰','🐼','🦄','🐯','🦖','🦉','🐻','🦹','🧙','🥷','🐸','🐙','🤖','👽','🐝','🐢','🐱','🐶'];
 
 /* t('key') geeft de tekst in de huidige taal */
 function t(key) {
